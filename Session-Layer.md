@@ -12,6 +12,8 @@ The session layer should take advantage of the services of lower level protocols
 
 Since WebSocket establishes a connection through a HTTP request or HTTPS handshake, familiar network management policies apply.
 
+# Implementation
+
 ## WebSocket Protocol
 The WebSocket protocol is an [IETF standard](https://tools.ietf.org/html/rfc6455).
 
@@ -21,3 +23,14 @@ WebSocket frames messages over a TCP stream. There are two kinds of data frames,
 The emerging [FIXP standard](https://github.com/FIXTradingCommunity/fixp-specification) supports the above listed delivery guarantees. Therefore, it is the plan for project Conga to adapt FIXP to a WebSocket transport. As with other protocols, we seek to avoid duplication of effort between layers.
 
 In the Conga implementation, FIXP session messages are encoded in [Simple Binary Encoding](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding) (SBE), a high performance FIX standard for presentation layer.
+
+## Mapping Protocol Features
+### Keep-alives
+FIXP uses its Sequence message as a heartbeat while WebSocket has Ping/Pong frames. Ping frames are emitted automatically by WebSocket implementations, and Pong responses are automatically generated. Unfortunately, Ping/Pong seems unsuitable as a substitute for FIXP Sequence behavior. For one thing, FIXP heartbeats intervals are configurable and may be asymmetrical between client and server while Ping intervals are not specified by the WebSocket protocol and are not generally configurable. Second, the payload of Ping is not settable by users while FIXP Sequence message conveys the sequence number of the next application message, supporting detection of message gaps. In sum, although the keep-alive behaviors are somewhat overlapping, the FIXP Sequence message is used in this implementation as intended.
+
+### Terminate/Close
+The FIXP Terminate message and WebSocket Close frame have practically the same behavior. In both cases, either side can initiate closing of a transport session and the other side responds with the same message type. Therefore, only the WebSocket Close frame is needed to unbind the transport from a logical session.
+
+## Possible Future Enhancements
+* Encode session messages in another protocol such as Google Protocol Buffers or JSON if there is demand for it. Therefore, message encodings should be abstracted as much as possible in the software design.
+
