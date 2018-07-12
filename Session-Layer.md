@@ -9,3 +9,8 @@ The session layer should take advantage of the services of lower level protocols
 * In-sequence packet delivery and flow control (TCP)
 * Message framing (WebSocket)
 * Authentication and encryption (TLS)
+
+Since WebSocket establishes a connection through a HTTP request or HTTPS handshake, familiar network management policies apply.
+
+## FIXP Performance Session Layer
+The emerging [FIXP standard](https://github.com/FIXTradingCommunity/fixp-specification) supports the above listed delivery guarantees. Therefore, it is the plan for project Conga to adapt FIXP to a WebSocket transport. As with other protocols, we seek to avoid duplication of effort between layers.
