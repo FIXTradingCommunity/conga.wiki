@@ -12,5 +12,12 @@ The session layer should take advantage of the services of lower level protocols
 
 Since WebSocket establishes a connection through a HTTP request or HTTPS handshake, familiar network management policies apply.
 
+## WebSocket Protocol
+The WebSocket protocol is an [IETF standard](https://tools.ietf.org/html/rfc6455).
+
+WebSocket frames messages over a TCP stream. There are two kinds of data frames, text and binary. Conga uses binary frames exclusively.
+
 ## FIXP Performance Session Layer
 The emerging [FIXP standard](https://github.com/FIXTradingCommunity/fixp-specification) supports the above listed delivery guarantees. Therefore, it is the plan for project Conga to adapt FIXP to a WebSocket transport. As with other protocols, we seek to avoid duplication of effort between layers.
+
+In the Conga implementation, FIXP session messages are encoded in [Simple Binary Encoding](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding) (SBE), a high performance FIX standard for presentation layer.
