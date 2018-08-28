@@ -24,7 +24,7 @@ The emerging [FIXP standard](https://github.com/FIXTradingCommunity/fixp-specifi
 
 In the Conga implementation, two encodings are supported for session messages:
 * [Simple Binary Encoding](https://github.com/FIXTradingCommunity/fix-simple-binary-encoding) (SBE), a high performance FIX standard for presentation layer.
-* JSON
+* [JSON](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf)
 
 Naturally, to interoperate, both client and server must use the same encoding.
 
@@ -36,5 +36,5 @@ FIXP uses its Sequence message as a heartbeat while WebSocket has Ping/Pong fram
 The FIXP Terminate message and WebSocket Close frame have practically the same behavior. In both cases, either side can initiate closing of a transport session and the other side responds with the same message type. Therefore, only the WebSocket Close frame is needed to unbind the transport from a logical session.
 
 ## Possible Future Enhancements
-* Encode session messages in another protocol there is demand for it. Therefore, message encodings should be abstracted as much as possible in the software design.
+* Encode session messages in another protocol if there is demand for it. Therefore, message encodings should be abstracted as much as possible in the software design.
 
